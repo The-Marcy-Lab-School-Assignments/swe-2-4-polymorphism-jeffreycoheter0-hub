@@ -50,6 +50,7 @@ const totalArea = shapes.reduce((sum, shape) => sum + shape.getArea(), 0);
 Explain how this code demonstrates **polymorphism**. Why can we call `getArea()` on each shape without checking what type of shape it is?
 
 ## Response 1
+This code demonstrates **polymorphism** because you are able to **callback** the constructor/methods and modify them by adding onto it. This points me to the second question, with the `classes` inheriting the `Shape` class, you can just callback the method and modify it, but not mutating the originals class **Shape** `getArea()` method. 
 
 ---
 
@@ -67,23 +68,23 @@ class Media {
   }
 }
 
-class Song {
+class Song extends Media{
   constructor(title, artist) {
-    this.title = title;
+    super(title);
     this.artist = artist;
   }
-  playSong() {
-    return `♪ Playing "${this.title}" by ${this.artist}`;
+  play() {
+    return `♪${super.play()} by ${this.artist}`;
   }
 }
 
-class Podcast {
+class Podcast extends Media {
   constructor(title, host) {
-    this.title = title;
+    super(title);
     this.host = host;
   }
-  playPodcast() {
-    return `🎙️ Playing podcast "${this.title}" hosted by ${this.host}`;
+  play() {
+    return `🎙️${super.play()} hosted by ${this.host}`;
   }
 }
 
@@ -94,10 +95,10 @@ const playlist = [
 ];
 
 playlist.forEach(item => {
-  if (item instanceof Song) {
-    console.log(item.playSong());
-  } else if (item instanceof Podcast) {
-    console.log(item.playPodcast());
+  if (Song) {
+    console.log(item.play());
+  } else if (Podcast) {
+    console.log(item.play());
   } else {
     console.log(item.play());
   }
@@ -111,3 +112,8 @@ This code works, but it has some problems. Answer the following:
 3. Explain what would happen if you wanted to add a new `Video` class. Compare how much work it would take with the original code versus your improved version.
 
 ## Response 2
+1. When rewriting the `Song` and `Podcast` classes, I would implement the `extends` property and use `super()` appropriately. Instead of manually adding methods like `playSong(), playPodcast()`, I would instead do `super.play()`. This shortens the code and also makes it easier to read.
+
+2. After rewriting the `playlist.forEach()` loop, **polymorphism** simplies the code by not having the need to write `instance of`. Therefore, making the code a lot more readable. 
+
+3. If I wanted to add a new `Video` class, it would be a hassle to write the class with the original code. You would have to manually rewrite the **contructor** and the method **play()**. With the improved version I can invoke the **play()** method with **super**, only adding on to it by what makes sense for a Video class.
